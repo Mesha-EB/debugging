@@ -31,11 +31,11 @@ tickets = ["volwassene", "kind", "kind", "volwassene", "student"]
 def tel_betaalde_tickets(tickets):
     aantal = 0
     for ticket in tickets:
-        if ticket == "volwassene" or "student":    # <-- Breakpoint A
+        if ticket == "volwassene" or ticket == "student":    # <-- Breakpoint A
             aantal += 1
     return aantal
 
-# step into je komt ergens anders uit dan bij steopver 
+# step into je komt ergens anders uit dan bij stepover 
 # doe je Step Into om in tel_betaalde_tickets te komen. --> je gaat letterlijk de functie in ipv dat je hem uitvoert. (haal bulletpoints binnen functie weg)
 
 aantal_betaald = tel_betaalde_tickets(tickets)
@@ -55,13 +55,14 @@ print("Aantal betaalde tickets:", aantal_betaald)
 
 print(" --- OPDRACHT 2: CHATFILTER ---")
 
-berichten = ["hoi", "spam", "welkom", "spam", "tot morgen", "spam"]
+berichten = ["hoi", "spam", "welkom", "tot morgen", "spam", "spam"]
 
 def verwijder_spam(berichten):
+    nieuw_berichten = []
     for bericht in berichten:
-        if bericht == "spam":
-            berichten.remove(bericht)              # <-- Breakpoint A
-    return berichten
+        if bericht is not "spam":
+            nieuw_berichten.append(bericht)              # <-- Breakpoint A
+    return nieuw_berichten
 
 schone_berichten = verwijder_spam(berichten)
 print("Schone berichten:", schone_berichten)
@@ -86,8 +87,7 @@ def heeft_speciaal_teken(wachtwoord):
     for letter in wachtwoord:
         if letter in speciale_tekens:
             return True
-        else:
-            return False                          # <-- Breakpoint A
+    return False                          # <-- Breakpoint A
 
 print("Speciaal teken gevonden:", heeft_speciaal_teken(wachtwoord))
 
