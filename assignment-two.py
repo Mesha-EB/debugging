@@ -165,7 +165,8 @@ def is_aanwezig(naam, aanwezigen):
         if persoon == naam:
             return True
         else:
-            return False                           # <-- Breakpoint A
+            continue
+    return False                         # <-- Breakpoint A
 
 print("Is Lina aanwezig?", is_aanwezig("Lina", aanwezigen))
 
