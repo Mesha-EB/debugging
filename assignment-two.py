@@ -332,8 +332,19 @@ def verwerk_scores(spelers, tijden, codes):
         code = codes[i]
 
         if geldige_code(code):
-            tijd = float(tijd)                      # <-- Breakpoint A
-            if tijd < 60:
+            if isinstance(tijd, int) or isinstance(tijd, float):
+                tijd = float(tijd)
+            elif tijd is None:
+                tijd = 100
+                print("Ongeldige tijd, speler gecategoriseerd bij fouten.")
+            else:
+                try:
+                    tijd = float(tijd)
+                except ValueError:
+                    tijd = 100
+                    print("Ongeldige tijd, speler gecategoriseerd bij fouten.")
+                    fouten.append(speler)
+            if tijd < 60 and tijd is not None:
                 geslaagd.append(speler)
             else:
                 fouten.append(speler)
