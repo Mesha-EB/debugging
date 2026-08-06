@@ -108,6 +108,8 @@ goede_antwoorden = ["A", "C", "B", "D"]
 gegeven_antwoorden = ["A", "C", "B"]
 
 def score_berekenen(goede_antwoorden, gegeven_antwoorden):
+    while len(gegeven_antwoorden) < len(goede_antwoorden):
+        gegeven_antwoorden.append("")
     score = 0
     for i in range(len(goede_antwoorden)):
         if gegeven_antwoorden[i] == goede_antwoorden[i]:    # <-- Breakpoint A
