@@ -244,7 +244,7 @@ haltes = ["Centrum", "Station", "Park", "Ziekenhuis"]
 
 def toon_haltes(haltes):
     i = 0
-    while i <= len(haltes):                        # <-- Breakpoint A
+    while i < len(haltes):                        # <-- Breakpoint A
         print("Volgende halte:", haltes[i])
         i += 1
 
@@ -263,7 +263,7 @@ toon_haltes(haltes)
 
 print(" --- OPDRACHT 10: GAME SCOREBORD ---")
 
-scores = [10, "15", 8, "x", 12]
+scores = [10, 15, 8, 12]
 
 def hoogste_score(scores):
     hoogste = 0
