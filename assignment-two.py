@@ -293,8 +293,7 @@ def tel_geldige_emails(emails):
     geldig = 0
     for email in emails:
         if "@" in email:
-            pass
-        geldig += 1                                 # <-- Breakpoint A
+            geldig += 1                                 # <-- Breakpoint A
     return geldig
 
 print("Aantal geldige e-mails:", tel_geldige_emails(emails))
