@@ -60,7 +60,7 @@ berichten = ["hoi", "spam", "welkom", "tot morgen", "spam", "spam"]
 def verwijder_spam(berichten):
     nieuw_berichten = []
     for bericht in berichten:
-        if bericht is not "spam":
+        if bericht != "spam":
             nieuw_berichten.append(bericht)              # <-- Breakpoint A
     return nieuw_berichten
 
@@ -220,7 +220,6 @@ def haal_mensen_van_wachtlijst(wachtlijst, plaatsen_vrij):
         geplaatsten.append(wachtlijst[i])
         wachtlijst.pop(i)                          # <-- Breakpoint A
         plaatsen_vrij -= 1
-        i += 1
 
     return geplaatsten, wachtlijst
 
