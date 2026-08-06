@@ -185,7 +185,7 @@ print(" --- OPDRACHT 7: TEMPERATUURWAARSCHUWINGEN ---")
 temperaturen = [8, 19, 28, 35]
 
 def geef_label(temp):
-    if temp > 15:
+    if temp > 15 and temp <= 30:
         return "warm"
     elif temp > 30:
         return "heet"
