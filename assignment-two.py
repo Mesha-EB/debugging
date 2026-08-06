@@ -139,7 +139,7 @@ def verwerk_leveringen(voorraad, leveringen):
     i = 0
     while i < len(leveringen):
         voorraad += leveringen[i]
-        voorraad += 1                               # <-- Breakpoint A
+        i += 1                               # <-- Breakpoint A
     return voorraad
 
 nieuwe_voorraad = verwerk_leveringen(voorraad, leveringen)
